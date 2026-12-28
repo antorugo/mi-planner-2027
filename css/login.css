@@ -1,0 +1,5 @@
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login__tarjeta { width: min(380px, 100%); background: var(--blanco); border-radius: 20px; box-shadow: var(--sombra); padding: 32px 26px; text-align: center; }
+.login__marca { width: 48px; height: 48px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 14px; background: var(--chocolate); color: var(--blanco); font: 600 22px Fraunces, serif; }
+.login .selector { margin: 20px 0; }
+.login .formulario .boton { margin-top: 6px; }

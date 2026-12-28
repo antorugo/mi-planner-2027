@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Planner 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- ESTADO 1: inicio de sesión -->
+  <main id="pantalla-login" class="login" hidden>
+    <div class="login__tarjeta">
+      <div class="login__marca">P</div>
+      <h1>Mi Planner 2027</h1>
+      <p class="texto-suave">Tu año, organizado en un solo lugar.</p>
+
+      <div class="selector" role="group" aria-label="Elegí una opción">
+        <button type="button" data-modo="ingresar" class="activo">Iniciar sesión</button>
+        <button type="button" data-modo="registrar">Registrarse</button>
+      </div>
+
+      <form id="form-login" class="formulario">
+        <label>Nombre de usuario
+          <input name="usuario" autocomplete="username" required minlength="3" maxlength="30">
+        </label>
+        <label>Contraseña
+          <input name="contrasena" type="password" autocomplete="current-password" required maxlength="50">
+        </label>
+        <p class="formulario__error" role="alert"></p>
+        <button class="boton boton--principal" type="submit">Ingresar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ESTADO 2: dashboard -->
+  <div id="pantalla-app" class="app" hidden>
+    <aside class="lateral">
+      <div class="lateral__cabecera">
+        <span class="lateral__marca">P</span>
+        <span class="lateral__texto lateral__usuario" id="nombre-usuario"></span>
+        <button type="button" id="boton-contraer" class="lateral__boton" aria-label="Expandir o contraer menú"></button>
+      </div>
+      <!-- El menú se genera desde js/rutas.js -->
+      <nav id="menu" class="lateral__menu"></nav>
+      <button type="button" id="boton-salir" class="lateral__item lateral__salir"></button>
+    </aside>
+
+    <div class="velo" id="velo"></div>
+
+    <div class="principal">
+      <header class="barra-movil">
+        <button type="button" id="boton-menu" aria-label="Abrir menú"></button>
+        <strong>Mi Planner</strong>
+      </header>
+      <!-- El router carga cada sección acá -->
+      <main id="contenido" class="contenido"></main>
+    </div>
+  </div>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<header class="home__cabecera">
+  <div>
+    <p class="home__fecha texto-suave" data-fecha></p>
+    <h1 data-saludo></h1>
+  </div>
+  <button type="button" class="boton boton--principal" data-nueva>+ Tarea</button>
+</header>
+
+<div class="home__grilla">
+  <section class="tarjeta">
+    <h3>Próximos días</h3>
+    <div class="agenda" data-agenda><p class="texto-suave">Cargando…</p></div>
+  </section>
+
+  <aside class="home__listas">
+    <div class="selector">
+      <button type="button" data-filtro="hoy" class="activo">Para hoy</button>
+      <button type="button" data-filtro="pendientes">Pendientes</button>
+    </div>
+    <div class="home__listas" data-listas></div>
+  </aside>
+</div>

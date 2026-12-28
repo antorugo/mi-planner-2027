@@ -1,0 +1,15 @@
+.home__cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
+.home__cabecera h1 { font-size: 30px; overflow-wrap: anywhere; }
+.home__cabecera .boton { white-space: nowrap; }
+.home__fecha { text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+.home__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+.home__listas { display: flex; flex-direction: column; gap: 12px; }
+.home__listas .selector { align-self: flex-start; }
+.agenda { display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; overflow-x: auto; }
+.agenda__dia { display: flex; flex-direction: column; gap: 7px; min-height: 260px; }
+.agenda__dia h4 { display: flex; justify-content: space-between; text-transform: capitalize; border-bottom: 1px solid var(--gris); padding-bottom: 6px; }
+.agenda__dia h4 span { font-weight: 400; color: var(--marron); text-transform: none; }
+
+@media (max-width: 1100px) {
+  .home__grilla { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,32 @@
+/* Variables y estilos generales */
+:root {
+  --chocolate: #50372F;
+  --marron: #795548;
+  --beige: #F4EDE6;
+  --blanco: #FFFCF9;
+  --gris: #E5DED7;
+  --texto: #3a2a25;
+  --sombra: 0 4px 16px rgba(80, 55, 47, .08);
+  --radio: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--beige);
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; color: var(--chocolate); }
+h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--marron); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 2px solid var(--marron); outline-offset: 2px; }
+.texto-suave { color: var(--marron); }
+.icono { display: inline-flex; flex: none; }
+.icono svg { width: 18px; height: 18px; }

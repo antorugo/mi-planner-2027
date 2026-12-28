@@ -1,0 +1,26 @@
+<header class="plan__cabecera">
+  <div>
+    <h1>Planificación</h1>
+    <p class="texto-suave">Tu semana en un solo lugar. Arrastrá una tarea a otro día.</p>
+  </div>
+  <div class="plan__acciones">
+    <div class="selector">
+      <button type="button" data-vista="week" class="activo">Week</button>
+      <button type="button" data-vista="calendar">Calendar</button>
+      <button type="button" data-vista="day">Day</button>
+    </div>
+    <button type="button" class="boton boton--principal" data-nueva>+ Tarea</button>
+  </div>
+</header>
+
+<nav class="plan__navegacion">
+  <button type="button" class="boton" data-mover="-1" aria-label="Anterior">‹</button>
+  <strong data-rango></strong>
+  <button type="button" class="boton" data-mover="1" aria-label="Siguiente">›</button>
+  <button type="button" class="boton" data-hoy>Hoy</button>
+</nav>
+
+<div class="plan__grilla">
+  <div class="plan__vista" data-zona><p class="texto-suave">Cargando…</p></div>
+  <aside class="plan__listas" data-listas></aside>
+</div>
