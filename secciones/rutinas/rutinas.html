@@ -1,0 +1,22 @@
+<header class="rutinas__cabecera">
+  <div>
+    <h1>Rutinas</h1>
+    <p class="texto-suave">Listas que se vacían solas: cada mañana, cada noche, cada semana o cada mes.</p>
+  </div>
+  <button type="button" class="boton boton--principal" data-nueva>+ Rutina</button>
+</header>
+
+<div class="rutinas__columnas" data-columnas><p class="texto-suave">Cargando…</p></div>
+
+<div class="rutinas__resumen" data-resumen hidden>
+  <div class="rutinas__datos" data-datos></div>
+  <section class="tarjeta">
+    <div class="rutinas__semana">
+      <button type="button" class="boton" data-mover="-7" aria-label="Semana anterior">‹</button>
+      <strong data-rango></strong>
+      <button type="button" class="boton" data-mover="7" aria-label="Semana siguiente">›</button>
+    </div>
+    <div class="grafico" data-grafico></div>
+  </section>
+  <section class="tarjeta rutinas__registro" data-registro></section>
+</div>

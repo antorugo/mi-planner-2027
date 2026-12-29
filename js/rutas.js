@@ -15,10 +15,10 @@ export const CATEGORIAS_MENU = [
   ] },
   { titulo: 'Productividad', secciones: [
     { id: 'planificacion', nombre: 'Planificación', icono: 'planificacion', lista: true },
-    { id: 'rutinas', nombre: 'Rutinas', icono: 'rutinas' },
+    { id: 'rutinas', nombre: 'Rutinas', icono: 'rutinas', lista: true },
     { id: 'habitos', nombre: 'Hábitos', icono: 'habitos' },
     { id: 'proyectos', nombre: 'Proyectos', icono: 'proyectos' },
-    { id: 'notas', nombre: 'Notas', icono: 'notas' }
+    { id: 'notas', nombre: 'Notas', icono: 'notas', lista: true }
   ] },
   { titulo: 'Visión', secciones: [
     { id: 'vision', nombre: 'Visión anual', icono: 'vision' }

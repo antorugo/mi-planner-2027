@@ -1,0 +1,32 @@
+.rutinas__cabecera { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.rutinas__cabecera h1 { font-size: 30px; }
+.rutinas__columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; align-items: start; }
+.rutinas__columna { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rutina { display: flex; flex-direction: column; gap: 7px; padding: 11px; }
+.rutina__titulo { display: flex; align-items: center; gap: 8px; text-align: left; }
+.rutina__titulo strong { overflow-wrap: anywhere; min-width: 0; }
+.rutina__titulo small { margin-left: auto; white-space: nowrap; color: var(--marron); }
+.rutina__titulo progress { width: 36px; height: 6px; accent-color: var(--chocolate); }
+.rutina__paso { text-align: left; }
+
+.rutinas__resumen { display: grid; grid-template-columns: 180px minmax(0, 1fr) 270px; gap: 12px; margin-top: 20px; }
+.rutinas__datos { display: flex; flex-direction: column; gap: 10px; }
+.rutinas__datos strong { font: 600 22px Fraunces, Georgia, serif; }
+.rutinas__datos strong::first-letter { text-transform: uppercase; }
+.rutinas__semana { display: flex; align-items: center; gap: 10px; }
+.rutinas__semana .boton { padding: 2px 11px; }
+.grafico { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 14px; }
+.grafico__dia { display: flex; flex-direction: column; align-items: center; gap: 6px; text-transform: capitalize; }
+.grafico__barra { display: flex; align-items: flex-end; width: 22px; height: 150px; border-radius: 6px; overflow: hidden; background: var(--beige); }
+.grafico__barra div { width: 100%; background: var(--chocolate); }
+.rutinas__registro { display: flex; flex-direction: column; gap: 12px; }
+.registro__dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 5px; }
+.registro__dias span { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border: 1px solid var(--gris); border-radius: 7px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.registro__dias small { font-weight: 400; font-size: 10px; }
+.registro__dias .parte { background: var(--gris); }
+.registro__dias .todo { background: var(--chocolate); border-color: var(--chocolate); color: var(--blanco); }
+
+@media (max-width: 1100px) {
+  .rutinas__resumen { grid-template-columns: minmax(0, 1fr); }
+  .rutinas__datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}

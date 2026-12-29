@@ -4,11 +4,13 @@ import { avisar } from './avisos.js';
 
 export function crearControlTareas(alCambiar) {
   let tareas = [];
+  let listo = false;
   let cola = Promise.resolve(); // guarda los cambios de a uno y en orden
 
   async function cargar() {
     try {
       tareas = await tareasService.listar();
+      listo = true;
     } catch (error) {
       avisar(error.message);
     }
@@ -33,6 +35,7 @@ export function crearControlTareas(alCambiar) {
     cargar,
     modificar,
     obtener: () => tareas,
+    listo: () => listo,
 
     alternar(tarea) {
       modificar(tarea.id, { estado: tarea.estado === 'Completada' ? 'Pendiente' : 'Completada' });

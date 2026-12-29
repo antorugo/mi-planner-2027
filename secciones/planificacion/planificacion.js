@@ -6,6 +6,8 @@ import { abrirModalTarea } from '../../js/componentes/modalTarea.js';
 import { dibujarListas } from '../../js/componentes/listaTareas.js';
 import { calendarioService } from '../../js/api/calendarioService.js';
 import { avisar } from '../../js/componentes/avisos.js';
+import { rutinasService } from '../../js/api/rutinasService.js';
+import { rutinasDelDia } from '../../js/nucleo/periodos.js';
 
 export function montar(contenedor) {
   const $ = (s) => contenedor.querySelector(s);
@@ -13,6 +15,7 @@ export function montar(contenedor) {
   let vista = 'week';
   let fechaBase = hoy();
   let eventos = [];
+  let rutinas = [];
   let activa = true;
 
   const control = crearControlTareas(dibujar);
@@ -21,6 +24,17 @@ export function montar(contenedor) {
     type: 'button', class: 'boton-agregar',
     onclick: () => abrirModalTarea(control, { fecha })
   }, '+ Agregar');
+
+  /** Tareas y rutinas del día, mezcladas por hora. */
+  function itemsDelDia(fecha, dibujarTarea, claseRutina) {
+    return [
+      ...delDia(fecha).map((t) => ({ hora: t.horaInicio || '99:99', elemento: dibujarTarea(t) })),
+      ...rutinasDelDia(rutinas, fecha).map((r) => ({
+        hora: r.hora,
+        elemento: crear('a', { class: claseRutina, href: '#/rutinas', title: 'Ver rutinas' }, `${r.hora} ${r.nombre} ↻`)
+      }))
+    ].sort((a, b) => a.hora.localeCompare(b.hora)).map((i) => i.elemento);
+  }
 
   /** Permite soltar una tarea sobre un día (semana y calendario). */
   function zonaDeSoltar(elemento, fecha) {
@@ -49,7 +63,7 @@ export function montar(contenedor) {
       const fecha = sumarDias(lunes, n);
       return zonaDeSoltar(crear('section', { class: `semana__dia tarjeta${fecha === hoy() ? ' es-hoy' : ''}` },
         crear('h3', {}, formatear(fecha, { weekday: 'long' }), crear('span', {}, formatear(fecha, { day: 'numeric' }))),
-        delDia(fecha).map((t) => tarjetaTarea(control, t, { arrastrable: true })),
+        itemsDelDia(fecha, (t) => tarjetaTarea(control, t, { arrastrable: true }), 'rutina-chip'),
         botonAgregar(fecha)), fecha);
     }));
   }
@@ -74,12 +88,12 @@ export function montar(contenedor) {
             'aria-label': `Ver ${formatear(fecha, { day: 'numeric', month: 'long' })}`,
             onclick: () => { fechaBase = fecha; cambiarVista('day'); }
           }, String(Number(fecha.slice(8)))),
-          delDia(fecha).map((t) => crear('button', {
+          itemsDelDia(fecha, (t) => crear('button', {
             type: 'button', draggable: 'true', title: t.titulo,
             class: `mes__tarea${t.estado === 'Completada' ? ' hecha' : ''}`,
             ondragstart: (e) => e.dataTransfer.setData('text/plain', t.id),
             onclick: () => abrirModalTarea(control, t)
-          }, t.titulo)),
+          }, t.titulo), 'mes__tarea rutina-chip'),
           eventos.filter((ev) => ev.fecha === fecha).map((ev) =>
             crear('span', { class: 'mes__tarea mes__evento' }, ev.titulo))), fecha));
       }
@@ -94,9 +108,9 @@ export function montar(contenedor) {
     const tareas = delDia(fechaBase);
     return crear('section', { class: 'dia tarjeta' },
       tareas.length === 0 && crear('p', { class: 'texto-suave' }, 'No hay tareas para este día.'),
-      tareas.map((t) => crear('div', {},
+      itemsDelDia(fechaBase, (t) => crear('div', {},
         tarjetaTarea(control, t),
-        t.descripcion && crear('p', { class: 'dia__descripcion texto-suave' }, t.descripcion))),
+        t.descripcion && crear('p', { class: 'dia__descripcion texto-suave' }, t.descripcion)), 'rutina-chip'),
       botonAgregar(fechaBase));
   }
 
@@ -151,5 +165,8 @@ export function montar(contenedor) {
 
   $('[data-rango]').textContent = textoRango();
   control.cargar();
+  rutinasService.listar()
+    .then((datos) => { rutinas = datos.rutinas; if (control.listo()) dibujar(); })
+    .catch((error) => avisar(error.message));
   return () => { activa = false; };
 }

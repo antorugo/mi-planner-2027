@@ -36,3 +36,6 @@
   .semana { grid-template-columns: minmax(0, 1fr); }
   .semana__dia { min-height: 0; }
 }
+/* Rutinas dentro del calendario (solo lectura) */
+.rutina-chip { display: block; flex: none; padding: 6px 8px; border-radius: 10px; border: 1px dashed var(--marron); color: var(--chocolate); font-size: 12px; text-decoration: none; overflow-wrap: anywhere; }
+.mes__tarea.rutina-chip { padding: 1px 4px; border-radius: 5px; font-size: 11px; }

@@ -1,0 +1,31 @@
+<header class="notas__cabecera">
+  <div>
+    <h1>Notas</h1>
+    <p class="texto-suave">Listas, ideas y todo lo que quieras recordar.</p>
+  </div>
+  <button type="button" class="boton boton--principal" data-nueva>+ Nota</button>
+</header>
+
+<div class="notas__grilla">
+  <section class="tarjeta notas__panel">
+    <input type="search" class="notas__buscar" data-buscar placeholder="Buscar por texto o etiqueta" aria-label="Buscar notas">
+    <div class="notas__lista" data-lista><p class="texto-suave">Cargando…</p></div>
+  </section>
+
+  <section class="tarjeta editor">
+    <p class="texto-suave" data-vacio>Elegí una nota o creá una nueva.</p>
+    <div data-editor hidden>
+      <div class="editor__cabecera">
+        <input class="editor__titulo" data-titulo maxlength="100" placeholder="Sin título" aria-label="Título">
+        <button type="button" class="boton" data-fijar></button>
+        <button type="button" class="boton boton--peligro" data-eliminar>Eliminar</button>
+      </div>
+      <div class="editor__etiquetas">
+        <span data-etiquetas></span>
+        <input data-nueva-etiqueta maxlength="20" placeholder="+ Etiqueta (Enter)" aria-label="Agregar etiqueta">
+      </div>
+      <textarea class="editor__contenido" data-contenido maxlength="20000" placeholder="Escribí acá…" aria-label="Contenido"></textarea>
+      <p class="texto-suave" data-estado aria-live="polite"></p>
+    </div>
+  </section>
+</div>
