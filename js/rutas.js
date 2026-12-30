@@ -21,12 +21,13 @@ export const CATEGORIAS_MENU = [
     { id: 'notas', nombre: 'Notas', icono: 'notas', lista: true }
   ] },
   { titulo: 'Visión', secciones: [
-    { id: 'vision', nombre: 'Visión anual', icono: 'vision' }
+    { id: 'vision', nombre: 'Visión anual', icono: 'vision' },
+    { id: 'metas', nombre: 'Metas', icono: 'metas' }
   ] },
   { titulo: 'Estilo de vida', secciones: [
     { id: 'dinero', nombre: 'Dinero', icono: 'dinero' },
     { id: 'viajes', nombre: 'Viajes', icono: 'viajes' },
-    { id: 'hogar', nombre: 'Tareas del hogar', icono: 'hogar' }
+    { id: 'hogar', nombre: 'Tareas del hogar', icono: 'hogar', lista: true }
   ] }
 ];
 

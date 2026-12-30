@@ -10,6 +10,7 @@ const TRAZOS = {
   dinero: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
   viajes: '<path d="m21 3-7 18-3-8-8-3z"/>',
   hogar: '<path d="M4 21V9l8-6 8 6v12z"/><path d="M10 21v-6h4v6"/>',
+  metas: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   contraer: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
   salir: '<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'

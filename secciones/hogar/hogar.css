@@ -1,0 +1,29 @@
+.hogar__cabecera { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.hogar__cabecera h1 { font-size: 30px; }
+.hogar__navegacion { display: flex; gap: 8px; }
+.hogar__navegacion .boton { padding: 4px 12px; }
+
+.quehaceres { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 6px; }
+.quehaceres__dia { display: flex; flex-direction: column; gap: 7px; padding: 9px; min-height: 190px; }
+.quehaceres__dia h3 { display: flex; justify-content: space-between; }
+.quehaceres__dia.es-hoy { box-shadow: inset 0 0 0 2px var(--marron); }
+.quehacer { display: flex; align-items: flex-start; gap: 6px; background: var(--beige); border-radius: 10px; padding: 7px; }
+.quehacer > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; overflow-wrap: anywhere; font-size: 13px; }
+.quehacer small { background: var(--gris); border-radius: 999px; padding: 0 8px; font-size: 10px; }
+.quehacer--hecho span, .hogar__fila--hecha .hogar__texto { text-decoration: line-through; opacity: .55; }
+.hogar__quitar { color: var(--marron); padding: 0 3px; }
+
+.hogar__bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+.hogar__titulo { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.hogar__titulo span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.hogar__fila { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--gris); }
+.hogar__texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.hogar__texto small { display: block; }
+.hogar__fila a { color: var(--marron); white-space: nowrap; }
+.hogar__inicial { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--gris); font-weight: 600; }
+.hogar__pestanas { display: flex; gap: 16px; }
+.hogar__pestanas button { padding: 4px 0; border-bottom: 2px solid transparent; }
+.hogar__pestanas button.activo { border-color: var(--chocolate); font-weight: 600; }
+.hogar__form { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.hogar__form input { flex: 1; min-width: 90px; padding: 8px 11px; border: 1px solid var(--gris); border-radius: 10px; background: var(--blanco); }
+.hogar__form input.corto { flex: 0 1 100px; }
