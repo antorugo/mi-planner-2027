@@ -1,0 +1,24 @@
+@import url('../../css/colores.css');
+
+.habitos__cabecera { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.habitos__cabecera h1 { font-size: 30px; }
+.habitos__navegacion { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+.habitos__navegacion .boton { padding: 4px 12px; }
+.habitos__tabla { overflow-x: auto; }
+.matriz { display: grid; grid-template-columns: 150px repeat(30, minmax(20px, 1fr)); gap: 4px; align-items: center; min-width: 870px; }
+.matriz small { text-align: center; font-size: 10px; color: var(--marron); }
+.matriz small.es-hoy { font-weight: 700; color: var(--chocolate); }
+.matriz__nombre { position: sticky; left: 0; align-self: stretch; display: flex; align-items: center; background: var(--blanco); text-align: left; overflow-wrap: anywhere; padding-right: 6px; }
+.matriz__dia { aspect-ratio: 1; border-radius: 5px; background: var(--beige); }
+.matriz__dia:disabled { opacity: .4; cursor: default; }
+
+.habitos__subtitulo { margin: 22px 0 10px; }
+.habitos__tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.habito { padding: 0; overflow: hidden; }
+.habito__portada { display: block; width: 100%; height: 90px; }
+.habito__cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 12px; overflow-wrap: anywhere; }
+.habito__frecuencia { background: var(--beige); border-radius: 999px; padding: 2px 10px; }
+.habito__meses { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; margin-top: 6px; }
+.habito__meses div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-transform: capitalize; }
+.habito__meses span { display: flex; align-items: flex-end; width: 9px; height: 60px; background: var(--beige); border-radius: 5px; overflow: hidden; }
+.habito__meses i { width: 100%; }

@@ -1,0 +1,5 @@
+/* Selector de los 6 colores */
+.colores { border: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.colores legend { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+.formulario .colores input { appearance: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.formulario .colores input:checked { box-shadow: 0 0 0 2px var(--blanco), 0 0 0 4px var(--chocolate); }
